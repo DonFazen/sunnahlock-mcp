@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "sunnahlock",
+  "displayName": "Sunnah Lock",
+  "version": "1.0.0",
+  "description": "Block distracting apps and websites, start a timed focus session, or review focus time using Sunnah Lock on your Mac. Requires the Mac app.",
+  "logo": "icon.png",
+  "author": {"name": "Abdelazziz Fezani", "url": "https://sunnahlock.com/"},
+  "homepage": "https://sunnahlock.com/mac/",
+  "repository": "https://github.com/DonFazen/sunnahlock-mcp",
+  "keywords": ["focus", "productivity", "macos", "blocking"],
+  "suggestedPrompts": [
+    "Which Sunnah Lock blocks are enabled on my Mac?",
+    "How much time did I focus today?",
+    "Create a Study block for example.org and leave it turned off."
+  ]
+}

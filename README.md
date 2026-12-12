@@ -1,14 +1,35 @@
-# Sunnah Lock for Claude Desktop
+# Sunnah Lock for Mac · MCP connectors
 
 Ask Claude to block distracting sites and apps on your Mac, start a focus session or check your focus time. **The connector can add restrictions and cannot undo them.** Review the sites, apps, places and duration before approving any change.
 
-## Install
+## Claude Desktop
 
 1. Install [Sunnah Lock for Mac](https://sunnahlock.com/mac/) in Applications on macOS 14 or later. Use version 1.3.2 or later with the bundled MCP helper. Blocking requires an active plan or trial. Connect a supported browser in Sunnah Lock for website blocking.
 2. Read [what the assistant can see](PRIVACY.md). Download [SunnahLock.mcpb](https://github.com/DonFazen/sunnahlock-mcp/releases/latest/download/SunnahLock.mcpb) and open it in Claude Desktop. Review the permissions and select Install. Claude Desktop supplies Node.js.
 3. Start a new chat and ask “Which Sunnah Lock blocks are on?” Keep approvals enabled for changes.
 
 If opening the file does nothing, use Claude Desktop’s extension settings to install the downloaded file. For an update, install the new bundle from Releases. To disconnect, remove the extension in Claude Desktop. Existing blocks remain.
+
+## Google Antigravity and Gemini CLI
+
+For Antigravity, [download the plugin ZIP](https://github.com/DonFazen/sunnahlock-mcp/releases/download/antigravity-v1.0.0/SunnahLock-Antigravity.zip), extract it, then install the folder using the [Antigravity instructions](antigravity/README.md). You can also clone this repository and run `agy plugin install ./antigravity` from its root.
+
+For an existing Gemini CLI installation, use the following command in Terminal and start a new session in a trusted workspace.
+
+```sh
+gemini mcp add --scope user sunnahlock /Applications/SunnahLock.app/Contents/MacOS/sunnahlock-mcp
+```
+
+Use `gemini mcp list` to check the connection and `gemini mcp remove --scope user sunnahlock` to remove it. These commands apply to local sessions. Gemini on the web requires a separate hosted service. Review [Google’s privacy policy](https://policies.google.com/privacy) before using tools.
+
+## Claude Code and Codex
+
+Choose one command for each client you want to connect. The signed helper runs directly on the Mac.
+
+```sh
+claude mcp add --scope user sunnahlock -- /Applications/SunnahLock.app/Contents/MacOS/sunnahlock-mcp
+codex mcp add sunnahlock -- /Applications/SunnahLock.app/Contents/MacOS/sunnahlock-mcp
+```
 
 ## Try it
 

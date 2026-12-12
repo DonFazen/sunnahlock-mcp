@@ -54,3 +54,18 @@ test('initializes from a host-provided JavaScript stream when descriptor 0 is em
   assert.equal(reply.id, 0);
   assert.equal(reply.result.serverInfo.name, manifest.name);
 });
+
+test('the Antigravity plugin can discover the same ten tools and ping the helper', () => {
+  const server = require('./antigravity/mcp_config.json').mcpServers.focus;
+  const args = server.args.map(value => value.replace('${PLUGIN_ROOT}', path.join(__dirname, 'antigravity')));
+  const run = spawnSync(server.command, args, {
+    input: ['initialize','tools/list','ping'].map((method,id) =>
+      JSON.stringify({jsonrpc:'2.0',id,method,params:{}}) + '\n').join(''),
+    encoding:'utf8',timeout:10000
+  });
+  assert.equal(run.status, 0, run.stderr);
+  const replies = run.stdout.trim().split('\n').map(line => JSON.parse(line));
+  assert.equal(replies[0].result.serverInfo.name, manifest.name);
+  assert.deepEqual(replies[1].result.tools.map(t => t.name).sort(), manifest.tools.map(t => t.name).sort());
+  assert.deepEqual(replies[2].result, {});
+});
