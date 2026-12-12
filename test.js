@@ -1,0 +1,38 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { spawnSync } = require('node:child_process');
+const path = require('node:path');
+const manifest = require('./manifest.json');
+
+test('the signed local helper initializes, lists all advertised tools and refuses an unknown tool', () => {
+  const messages = [
+    {id: 1, method: 'initialize', params: {protocolVersion: '2025-06-18', capabilities: {}, clientInfo: {name:'smoke',version:'1'}}},
+    {method: 'notifications/initialized'},
+    {id: 2, method: 'tools/list'},
+    {id: 3, method: 'tools/call', params: {name:'delete_block', arguments:{}}},
+    {id: 4, method: 'ping'}
+  ];
+  const entry = manifest.server.mcp_config.args[0].replace('${__dirname}', __dirname);
+  assert.equal(entry, path.join(__dirname, manifest.server.entry_point));
+  const run = spawnSync(process.execPath, [entry], {
+    input: messages.map(m => JSON.stringify({jsonrpc:'2.0', ...m}) + '\n').join(''),
+    encoding: 'utf8', timeout: 15000
+  });
+  assert.equal(run.status, 0, run.stderr);
+  const replies = run.stdout.trim().split('\n').map(line => JSON.parse(line));
+  assert.deepEqual(replies.map(r => r.id), [1,2,3,4]);
+  assert.equal(replies[0].result.serverInfo.name, manifest.name);
+  const names = list => list.map(t => t.name).sort();
+  assert.deepEqual(names(replies[1].result.tools), names(manifest.tools));
+  for (const tool of replies[1].result.tools) {
+    const changes = ['create_block','add_to_block','turn_on_block','set_lock','start_session'].includes(tool.name);
+    assert.ok(tool.annotations.title);
+    assert.equal(tool.annotations.readOnlyHint, !changes);
+    assert.equal(tool.annotations.destructiveHint, changes);
+    if (changes) assert.match(tool.description, /only after they say yes/);
+  }
+  assert.equal(replies[2].result.isError, true);
+  assert.deepEqual(replies[3].result, {});
+});
