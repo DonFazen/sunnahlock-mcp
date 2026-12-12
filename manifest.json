@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "sunnahlock",
   "display_name": "Sunnah Lock",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Block distracting apps and websites, start focus sessions and review focus time on your Mac.",
   "long_description": "Requires Sunnah Lock for Mac 1.3.2 or later in /Applications and an active plan or trial for blocking. Connect a browser in Sunnah Lock for website blocks. Claude can see block details, installed apps, recent blocked activity and saved place names. It can add restrictions but cannot remove them or end a session. Review changes carefully. Disconnecting leaves blocks in place.",
   "author": {

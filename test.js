@@ -36,3 +36,21 @@ test('the signed local helper initializes, lists all advertised tools and refuse
   assert.equal(replies[2].result.isError, true);
   assert.deepEqual(replies[3].result, {});
 });
+
+test('initializes from a host-provided JavaScript stream when descriptor 0 is empty', () => {
+  const entry = path.join(__dirname, manifest.server.entry_point);
+  const script = `
+    const { Readable } = require('node:stream');
+    const request = {jsonrpc: '2.0', id: 0, method: 'initialize', params: {protocolVersion:'2025-06-18'}};
+    Object.defineProperty(process, 'stdin', { value: Readable.from([JSON.stringify(request) + '\\n']) });
+    require(process.argv[1]);
+  `;
+  const run = spawnSync(process.execPath, ['-e', script, entry], {
+    input: '', encoding: 'utf8', timeout: 10000
+  });
+  assert.equal(run.status, 0, run.stderr);
+  assert.ok(run.stdout.trim(), 'Missing initialization response');
+  const reply = JSON.parse(run.stdout);
+  assert.equal(reply.id, 0);
+  assert.equal(reply.result.serverInfo.name, manifest.name);
+});

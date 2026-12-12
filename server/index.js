@@ -38,8 +38,14 @@ function launch() {
     return;
   }
 
-  // The helper reads requests directly. Never log tool arguments or results.
-  const child = spawn(helper, [], { stdio: ['inherit', 'pipe', 'inherit'] });
+  // Claude Desktop's built-in Node runtime supplies a JS stream, not necessarily fd 0.
+  // Keep the pipe open across requests and forward EOF when the host disconnects.
+  const child = spawn(helper, [], { stdio: ['pipe', 'pipe', 'inherit'] });
+  child.stdin.on('error', error => {
+    if (error.code !== 'EPIPE') process.exitCode = 1;
+    child.kill();
+  });
+  process.stdin.pipe(child.stdin);
   const lines = require('node:readline').createInterface({input: child.stdout, crlfDelay: Infinity});
   lines.on('line', line => {
     try {
@@ -59,7 +65,11 @@ function launch() {
   for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
     process.once(signal, () => child.kill(signal));
   }
-  child.on('exit', (code, signal) => { process.exitCode ??= code ?? (signal === 'SIGTERM' ? 0 : 1); });
+  child.on('exit', (code, signal) => {
+    process.stdin.unpipe(child.stdin);
+    process.stdin.pause();
+    process.exitCode ??= code ?? (signal === 'SIGTERM' ? 0 : 1);
+  });
 }
 
 launch();
