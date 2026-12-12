@@ -35,4 +35,8 @@ npx --yes @anthropic-ai/mcpb@2.1.2 validate manifest.json
 npx --yes @anthropic-ai/mcpb@2.1.2 pack . ../SunnahLock.mcpb
 ```
 
-For support and private security reports, email [admin@sunnahlock.com](mailto:admin@sunnahlock.com). Avoid posting personal block lists or credentials. See [privacy](PRIVACY.md) and [license](LICENSE). The MIT license covers the extension code and documentation. The app, icon and brand are reserved.
+For support and private security reports, email [admin@sunnahlock.com](mailto:admin@sunnahlock.com). Avoid posting personal block lists or credentials. See [privacy](PRIVACY.md) and [license](LICENSE).
+
+## License scope
+
+The MIT license covers the launcher, manifest, tests and documentation. The Sunnah Lock icon (icon.png), brand and separately installed Mac application are excluded. All rights to those items are reserved.
