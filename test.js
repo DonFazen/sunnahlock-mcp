@@ -69,3 +69,18 @@ test('the Antigravity plugin can discover the same ten tools and ping the helper
   assert.deepEqual(replies[1].result.tools.map(t => t.name).sort(), manifest.tools.map(t => t.name).sort());
   assert.deepEqual(replies[2].result, {});
 });
+
+test('the Grok Build plugin can discover the same ten tools and ping the helper', () => {
+  const server = require('./grok/.mcp.json').mcpServers.sunnahlock;
+  const args = server.args.map(value => value.replace('${GROK_PLUGIN_ROOT}', path.join(__dirname, 'grok')));
+  const run = spawnSync(server.command, args, {
+    input: ['initialize','tools/list','ping'].map((method,id) =>
+      JSON.stringify({jsonrpc:'2.0',id,method,params:{}}) + '\n').join(''),
+    encoding:'utf8',timeout:10000
+  });
+  assert.equal(run.status, 0, run.stderr);
+  const replies = run.stdout.trim().split('\n').map(line => JSON.parse(line));
+  assert.equal(replies[0].result.serverInfo.name, manifest.name);
+  assert.deepEqual(replies[1].result.tools.map(t => t.name).sort(), manifest.tools.map(t => t.name).sort());
+  assert.deepEqual(replies[2].result, {});
+});

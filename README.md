@@ -1,6 +1,6 @@
 # Sunnah Lock for Mac · MCP connectors
 
-Ask Claude to block distracting sites and apps on your Mac, start a focus session or check your focus time. **The connector can add restrictions and cannot undo them.** Review the sites, apps, places and duration before approving any change.
+Ask Claude, Grok or another assistant to block distracting sites and apps on your Mac, start a focus session or check your focus time. **The connector can add restrictions and cannot undo them.** Review the sites, apps, places and duration before approving any change.
 
 ## Claude Desktop
 
@@ -21,6 +21,16 @@ gemini mcp add --scope user sunnahlock /Applications/SunnahLock.app/Contents/Mac
 ```
 
 Use `gemini mcp list` to check the connection and `gemini mcp remove --scope user sunnahlock` to remove it. These commands apply to local sessions. Gemini on the web requires a separate hosted service. Review [Google’s privacy policy](https://policies.google.com/privacy) before using tools.
+
+## Grok Build
+
+Install the [Grok plugin](grok/README.md), then start a new session.
+
+```sh
+grok plugin install DonFazen/sunnahlock-mcp#grok --trust
+```
+
+Check the connection with `grok mcp doctor sunnahlock` and remove it with `grok plugin uninstall sunnahlock`. Review [xAI’s privacy policy](https://x.ai/legal/privacy-policy) before using tools.
 
 ## Claude Code and Codex
 

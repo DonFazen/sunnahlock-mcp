@@ -1,0 +1,11 @@
+{
+  "name": "sunnahlock",
+  "version": "1.0.0",
+  "description": "Block distracting apps and websites, start a timed focus session, or review focus time using Sunnah Lock on your Mac. Grok can add restrictions and cannot undo them. Requires the Mac app.",
+  "author": {"name": "Abdelazziz Fezani", "url": "https://sunnahlock.com/"},
+  "homepage": "https://sunnahlock.com/mac/",
+  "repository": "https://github.com/DonFazen/sunnahlock-mcp",
+  "license": "MIT",
+  "keywords": ["sunnahlock", "sunnah lock"],
+  "logo": "icon.png"
+}

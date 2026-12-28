@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sunnahlock": {
+      "command": "/bin/sh",
+      "args": ["${GROK_PLUGIN_ROOT}/scripts/launch.sh"]
+    }
+  }
+}
